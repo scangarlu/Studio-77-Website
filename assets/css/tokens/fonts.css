@@ -1,0 +1,7 @@
+/* Studio 77 — Webfonts
+   Display/headline: Bodoni Moda (high-contrast serif)
+   Body/UI: Jost (geometric sans)
+   Both sourced from Google Fonts. If self-hosting is required,
+   replace these @import lines with local @font-face rules. */
+
+@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..500&family=Jost:wght@300;400;500;600&display=swap');

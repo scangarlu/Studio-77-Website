@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="16 8 16 27" fill="none"
+     stroke="#772C10" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Fringed table lamp — the Studio 77 primary mark. Fine, even line; shade never filled. -->
+  <path d="M17 22 L20 12 H28 L31 22 Z"/>            <!-- shade -->
+  <path d="M17 22 H31"/>                             <!-- shade base rail -->
+  <!-- fringe -->
+  <path d="M18.4 22 V25 M20.3 22 V25.4 M22.1 22 V25 M24 22 V25.6 M25.9 22 V25 M27.7 22 V25.4 M29.6 22 V25"/>
+  <path d="M24 12 V9"/>                              <!-- finial -->
+  <path d="M24 25.6 V34"/>                           <!-- neck -->
+  <path d="M20 34 H28"/>                             <!-- foot -->
+</svg>

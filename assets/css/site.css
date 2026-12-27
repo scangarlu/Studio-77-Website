@@ -297,6 +297,13 @@ img { max-width: 100%; }
 .media--4x3  { aspect-ratio: 4 / 3; }
 .media--4x5  { aspect-ratio: 4 / 5; }
 
+/* Photo tiles show the full image at its natural aspect ratio — never cropped. */
+.media--photo { aspect-ratio: auto; background: none; }
+.media--photo .media__img {
+  position: static; width: 100%; height: auto; display: block;
+  transition: transform var(--duration-slow) var(--ease);
+}
+
 .media__img {
   position: absolute; inset: 0; width: 100%; height: 100%;
   object-fit: cover; display: block;
@@ -416,10 +423,11 @@ img { max-width: 100%; }
 .hf { display: block; color: inherit; }
 .hf:hover { color: inherit; }
 .hf__media {
-  position: relative; width: 100%; overflow: hidden;
+  position: relative; width: 100%; overflow: hidden; line-height: 0;
   border-radius: var(--radius); border: 1px solid var(--border-hairline); background: var(--neutral-200);
 }
-.hf__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 650ms var(--ease); }
+/* Natural aspect: full image, no crop */
+.hf__img { display: block; width: 100%; height: auto; transition: transform 650ms var(--ease); }
 .hf:hover .hf__img { transform: scale(1.03); }
 /* Name is hidden until hover, then revealed centered over the image. */
 .hf__overlay {
@@ -588,6 +596,29 @@ img { max-width: 100%; }
 .fact__k { font-size: 11px; }
 .fact__v { font-size: 16px; color: var(--text-strong); }
 .detail-gallery { max-width: var(--container-max); margin: 0 auto 40px; padding: 0 var(--page-gutter); display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+
+/* Before & after */
+.ba { max-width: var(--container-max); margin: 0 auto; padding: 0 var(--page-gutter) clamp(44px,6vw,72px); }
+.ba__head { margin-bottom: clamp(20px,3vw,28px); }
+.ba__head .overline { display: block; margin-bottom: 10px; }
+.ba__head h2 { font-family: var(--font-display); font-size: var(--fs-h2-sm); font-weight: var(--weight-medium); color: var(--text-strong); margin: 0; }
+.ba-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(16px,2.5vw,28px); align-items: start; }
+.ba-grid + .ba-grid { margin-top: clamp(16px,2.5vw,28px); }
+.ba-item { position: relative; }
+/* Both tiles use the pair's fixed aspect ratio (set inline), cover-cropped,
+   so before and after are the same size. After fills it exactly; before is cropped. */
+.media--ba .media__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ba-tag {
+  position: absolute; top: 12px; left: 12px; z-index: 1;
+  background: rgba(26,21,18,0.72); color: var(--bone);
+  font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+  padding: 5px 11px; border-radius: var(--radius);
+}
+.ba-tag--after { background: var(--sienna-600); }
+@media (max-width: 720px) {
+  .ba-grid { grid-template-columns: 1fr; gap: 16px; }
+}
+
 .detail-cta { max-width: 1000px; margin: 0 auto; padding: 24px var(--page-gutter) var(--section-y); text-align: center; border-top: 1px solid var(--border-hairline); }
 .detail-cta__q { font-family: var(--font-display); font-size: 24px; color: var(--text-strong); margin: 56px 0 24px; }
 

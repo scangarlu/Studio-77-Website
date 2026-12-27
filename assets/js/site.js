@@ -10,48 +10,82 @@
      back to an on-brand placeholder tile. Swap in real project photography
      by adding `photo` paths. */
   var PROJECTS = [
-    { id: 'p1', name: 'Fort Greene Brownstone', meta: 'Residential · 2025', cat: 'Residential',
-      tone: 'var(--sienna-100)', photo: 'assets/img/interior-3.jpg',
-      tagA: 'Warm minimal', tagB: 'Full renovation',
-      lede: 'A four-storey brownstone brought back to life for a young couple who host constantly and travel often.',
-      body: 'We opened up the parlour floor for the way they actually entertain, kept the original plaster mouldings, and layered in sienna-toned walls, brass hardware and collected vintage pieces that feel gathered over years rather than delivered in a week.',
-      facts: [ ['Location','Fort Greene, Brooklyn'], ['Scope','Full renovation'], ['Area','3,100 sq ft'], ['Year','2025'] ],
-      gallery: ['assets/img/interior-1.jpg', 'assets/img/interior-5.jpg'] },
-    { id: 'p2', name: 'Tribeca Loft', meta: 'Residential · 2025', cat: 'Residential',
-      tone: 'var(--brass-200)', photo: 'assets/img/interior-1.jpg',
-      tagA: 'Warm minimal', tagB: 'Full renovation',
-      lede: 'A 2,400 sq ft loft reimagined around the way a young family actually moves through their day.',
-      body: 'We kept the raw structure — cast-iron columns, oak floors — and layered in warm, tactile finishes: sienna-toned plaster, brass fittings, and pieces collected slowly to feel like home rather than a showroom.',
-      facts: [ ['Location','Tribeca, Manhattan'], ['Scope','Full renovation'], ['Area','2,400 sq ft'], ['Year','2025'] ],
-      gallery: ['assets/img/interior-2.jpg', 'assets/img/interior-4.jpg'] },
-    { id: 'p3', name: 'West Village Cafe', meta: 'Hospitality · 2024', cat: 'Hospitality',
-      tone: 'var(--neutral-300)', photo: 'assets/img/interior-5.jpg',
-      tagA: 'Hospitality', tagB: 'Ground-up',
-      lede: 'A thirty-seat neighbourhood cafe designed to feel like the living room the block was missing.',
-      body: 'Bone plaster, oak banquettes and a long brass rail anchor the room; the lighting drops low at dusk so the space shifts from morning flat-white to evening natural wine without changing a bulb.',
-      facts: [ ['Location','West Village, Manhattan'], ['Scope','Full fit-out'], ['Area','900 sq ft'], ['Year','2024'] ],
-      gallery: ['assets/img/interior-2.jpg', null] },
-    { id: 'p4', name: 'Williamsburg Duplex', meta: 'Residential · 2024', cat: 'Residential',
-      tone: 'var(--brass-100)', photo: 'assets/img/interior-2.jpg',
-      tagA: 'Warm minimal', tagB: 'Furnishing',
-      lede: 'A newly-built duplex given warmth, weight and a sense of having always been there.',
-      body: 'The bones were good but blank. We warmed the palette to bone and espresso, brought in linen, oak and a few strong vintage anchors, and let the double-height living room breathe.',
-      facts: [ ['Location','Williamsburg, Brooklyn'], ['Scope','Furnishing & styling'], ['Area','1,800 sq ft'], ['Year','2024'] ],
-      gallery: ['assets/img/interior-4.jpg', 'assets/img/interior-3.jpg'] },
-    { id: 'p5', name: 'Nolita Pied-a-terre', meta: 'Residential · 2024', cat: 'Residential',
-      tone: 'var(--neutral-200)', photo: 'assets/img/interior-4.jpg',
-      tagA: 'Compact', tagB: 'Renovation',
-      lede: 'A compact one-bedroom made to feel generous through light, storage and a single confident material palette.',
-      body: 'Every wall earns its keep: joinery in warm oak, a plaster kitchen that disappears, and a bed nook wrapped in bone linen. Small, but never tight.',
-      facts: [ ['Location','Nolita, Manhattan'], ['Scope','Renovation'], ['Area','650 sq ft'], ['Year','2024'] ],
-      gallery: [null, null] },
-    { id: 'p6', name: 'Gowanus Wine Room', meta: 'Hospitality · 2023', cat: 'Hospitality',
-      tone: 'var(--sienna-100)', photo: null,
-      tagA: 'Hospitality', tagB: 'Fit-out',
-      lede: 'An intimate wine room carved into a former workshop, all low light and warm materials.',
-      body: 'We left the brick honest and rough, then softened everything around it — bone plaster ceiling, brass shelving, deep sienna banquettes — so the room feels like a secret worth keeping.',
-      facts: [ ['Location','Gowanus, Brooklyn'], ['Scope','Full fit-out'], ['Area','1,100 sq ft'], ['Year','2023'] ],
-      gallery: [null, null] },
+    { id: 'prospect-park', name: 'Park Slope Home', meta: 'Park Slope, Brooklyn', cat: 'Full Home',
+      tone: 'var(--sienna-100)',
+      photo: 'assets/img/projects/prospect-park/hero.jpg',
+      before: 'assets/img/projects/prospect-park/before.jpg',
+      pairs: [
+        { before: 'assets/img/projects/prospect-park/before.jpg', after: 'assets/img/projects/prospect-park/hero.jpg', ar: '1600 / 1066' },
+        { before: 'assets/img/projects/prospect-park/before-dining.jpg', after: 'assets/img/projects/prospect-park/after-2.jpg', ar: '1400 / 933' },
+        { before: 'assets/img/projects/prospect-park/before-bedroom.jpg', after: 'assets/img/projects/prospect-park/after-bedroom.jpg', ar: '1050 / 1400' }
+      ],
+      tagA: 'Warm minimal', tagB: 'Full home',
+      lede: 'A Park Slope brownstone apartment, reworked room by room into a warm, collected home.',
+      body: 'The bones were full of character — a brick chimney breast, tall parlour windows, deep plank floors. We leaned into them: a rust-toned palette, cane and oak pieces, and greenery that pulls the garden into the room.',
+      facts: [ ['Location','Park Slope, Brooklyn'], ['Scope','Full-home furnishing & styling'] ],
+      gallery: [{ src: 'assets/img/projects/prospect-park/after-1.jpg', label: 'After' }, { src: 'assets/img/projects/prospect-park/after-3.jpg', label: 'After' }, { src: 'assets/img/projects/prospect-park/design.jpg', label: 'Design process' }] },
+    { id: 'noho', name: 'NoHo Loft', meta: 'NoHo, Manhattan', cat: 'Single Room',
+      tone: 'var(--brass-200)',
+      photo: 'assets/img/projects/noho/hero.jpg',
+      before: 'assets/img/projects/noho/before.jpg',
+      tagA: 'Warm minimal', tagB: 'Living room',
+      lede: 'Studio 77’s own NoHo loft — a narrow, cast-iron-era space made warm and whole with light, texture and pieces collected over time.',
+      body: 'We kept the loft honest — exposed brick, original timber floors, factory windows — and layered in warmth: a kilim underfoot, soft linen seating, and brass that catches the late-afternoon light. Proof that a small footprint can still feel generous.',
+      facts: [ ['Location','NoHo, Manhattan'], ['Scope','Living room design & styling'] ],
+      pairs: [
+        { before: 'assets/img/projects/noho/before.jpg', after: 'assets/img/projects/noho/hero.jpg', fit: 'natural' }
+      ],
+      gallery: [{ src: 'assets/img/projects/noho/after-3.jpg', label: 'After' }, { src: 'assets/img/projects/noho/after-2.jpg', label: 'After' }] },
+    { id: 'west-village-apt', name: 'West Village Apartment', meta: 'West Village, Manhattan', cat: 'Single Room',
+      tone: 'var(--neutral-200)',
+      photo: 'assets/img/projects/west-village-apt/cover.jpg',
+      before: 'assets/img/projects/west-village-apt/before.jpg',
+      pairs: [
+        { before: 'assets/img/projects/west-village-apt/before.jpg', after: 'assets/img/projects/west-village-apt/cover.jpg', fit: 'natural' }
+      ],
+      tagA: 'Warm modern', tagB: 'Living room',
+      lede: 'A West Village apartment reworked into a warm, modern living room — exposed brick, clean lines and pieces chosen to last.',
+      body: 'We opened up the brick behind the media wall, floated a white-oak console and bar beneath it, and anchored the room with a deep linen sofa, a Noguchi-style table and a jute rug. Considered and easy to live in — built for a drink poured, a game on, and friends over.',
+      facts: [ ['Location','West Village, Manhattan'], ['Scope','Living room design & styling'] ],
+      gallery: [{ src: 'assets/img/projects/west-village-apt/design.jpg', label: 'Design process' }] },
+    { id: 'west-village', name: 'West Village Living Room', meta: 'West Village, Manhattan', cat: 'Single Room',
+      tone: 'var(--neutral-200)',
+      photo: 'assets/img/projects/west-village/after-2.jpg',
+      before: 'assets/img/projects/west-village/before.jpg',
+      pairs: [
+        { before: 'assets/img/projects/west-village/before-living.jpg', after: 'assets/img/projects/west-village/after-living.jpg', ar: '4068 / 4851' },
+        { before: 'assets/img/projects/west-village/before.jpg', after: 'assets/img/projects/west-village/hero.jpg', ar: '1600 / 1066' }
+      ],
+      tagA: 'Warm minimal', tagB: 'Living & dining',
+      lede: 'A West Village living and dining room taken from grey and generic to warm, personal and genuinely lived-in.',
+      body: 'We swapped a dark sectional for a soft bone sofa, brought in a woven-leather lounge chair and a jute rug, and let the pre-war parquet and leafy outlook do the rest — a small apartment that now feels like a whole home.',
+      facts: [ ['Location','West Village, Manhattan'], ['Scope','Living & dining design'] ],
+      gallery: [{ src: 'assets/img/projects/west-village/after-1.jpg', label: 'After' }] },
+    { id: 'east-village', name: 'East Village Apartment', meta: 'East Village, Manhattan', cat: 'Single Room',
+      tone: 'var(--brass-100)',
+      photo: 'assets/img/projects/east-village/after-1.jpg',
+      before: 'assets/img/projects/east-village/before.jpg',
+      pairs: [
+        { before: 'assets/img/projects/east-village/before.jpg', after: 'assets/img/projects/east-village/after-1.jpg', fit: 'natural' }
+      ],
+      tagA: 'Compact', tagB: 'Styling',
+      lede: 'A compact East Village apartment given warmth and a point of view through art, texture and a few confident pieces.',
+      body: 'Working with what was already there, we edited and layered — a bold landscape over the sofa, sculptural ceramics, a vintage rug — so the rooms feel curated and calm rather than furnished all at once.',
+      facts: [ ['Location','East Village, Manhattan'], ['Scope','Furnishing & styling'] ],
+      gallery: [{ src: 'assets/img/projects/east-village/hero.jpg', label: 'After' }, { src: 'assets/img/projects/east-village/design.jpg', label: 'Design process' }] },
+    { id: 'bethesda', name: 'Bethesda Apartment', meta: 'Bethesda, Maryland', cat: 'Full Home',
+      tone: 'var(--neutral-300)',
+      photo: 'assets/img/projects/bethesda/hero.jpg',
+      before: 'assets/img/projects/bethesda/before.jpg',
+      tagA: 'Full apartment', tagB: 'Furnishing',
+      lede: 'A bright apartment furnished from an empty shell into a warm, modern home with a view.',
+      body: 'We started with blank parquet and a wall of glass and built warmth in: a rust velvet sectional, Cesca cane chairs, an abstract rug and an arc lamp to frame the skyline. Clean, current and easy to live in.',
+      facts: [ ['Location','Bethesda, Maryland'], ['Scope','Full-apartment furnishing'] ],
+      pairs: [
+        { before: 'assets/img/projects/bethesda/before.jpg', after: 'assets/img/projects/bethesda/hero.jpg', fit: 'natural' },
+        { before: 'assets/img/projects/bethesda/before-bedroom.jpg', after: 'assets/img/projects/bethesda/after-2.jpg', fit: 'natural' }
+      ],
+      gallery: [{ src: 'assets/img/projects/bethesda/after-1.jpg', label: 'After' }, { src: 'assets/img/projects/bethesda/design.jpg', label: 'Design process' }] },
   ];
   window.STUDIO77_PROJECTS = PROJECTS;
 
@@ -59,13 +93,16 @@
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' })[c]; }); }
 
-  /* Build a media tile: real photo (cover) or on-brand placeholder. */
+  /* Build a media tile. Real photos render at their NATURAL aspect ratio
+     (full image, never cropped). The `ratio` only shapes the placeholder tile
+     used when a project has no photo. */
   function mediaTile(ratio, photo, tone, alt, lazy) {
-    var inner = photo
-      ? '<img class="media__img" src="' + esc(photo) + '" alt="' + esc(alt || '') + '"' + (lazy ? ' loading="lazy"' : '') + '>'
-      : LAMP;
+    if (photo) {
+      return '<div class="media media--photo"><img class="media__img" src="' + esc(photo) +
+        '" alt="' + esc(alt || '') + '"' + (lazy ? ' loading="lazy"' : '') + '></div>';
+    }
     var bg = tone ? ' style="background:' + tone + '"' : '';
-    return '<div class="media media--' + ratio + '"' + bg + '>' + inner + '</div>';
+    return '<div class="media media--' + ratio + '"' + bg + '>' + LAMP + '</div>';
   }
   window.STUDIO77_mediaTile = mediaTile;
 
@@ -159,13 +196,12 @@
     var feed = document.getElementById('home-feed');
     if (!feed) return;
     feed.classList.add('home-feed');
-    var list = PROJECTS.filter(function (p) { return p.photo; }).slice(0, 5);
-    var aspects = ['4 / 5', '3 / 4', '1 / 1', '4 / 5', '3 / 4'];   // varied heights create the stagger
-    feed.innerHTML = list.map(function (p, i) {
+    var list = PROJECTS.filter(function (p) { return p.photo; });
+    feed.innerHTML = list.map(function (p) {
       var locFact = p.facts.filter(function (f) { return f[0] === 'Location'; })[0];
       var loc = locFact ? locFact[1] : p.meta;
       return '<a class="hf reveal" href="project.html?id=' + p.id + '" aria-label="' + esc(p.name) + ' — ' + esc(p.cat) + ', ' + esc(loc) + '">' +
-        '<div class="hf__media" style="aspect-ratio:' + aspects[i % aspects.length] + '">' +
+        '<div class="hf__media">' +   // natural aspect: full image, no crop
           '<img class="hf__img" src="' + esc(p.photo) + '" alt="' + esc(p.name) + '" loading="lazy">' +
           '<div class="hf__overlay"><span class="hf__title">' + esc(p.name) + '</span></div>' +
         '</div>' +
@@ -201,12 +237,55 @@
   function initProject() {
     var root = document.getElementById('project-root');
     if (!root) return;
-    var id = new URLSearchParams(location.search).get('id') || 'p1';
+    var id = new URLSearchParams(location.search).get('id') || 'prospect-park';
     var p = PROJECTS.filter(function (x) { return x.id === id; })[0] || PROJECTS[0];
     document.title = p.name + ' — Studio 77';
 
-    var g0 = mediaTile('4x5', p.gallery[0], 'var(--sienna-100)', p.name + ' detail', true);
-    var g1 = mediaTile('4x5', p.gallery[1], 'var(--neutral-200)', p.name + ' detail', true);
+    // Before & after — one or more paired rows. Uses p.pairs when present,
+    // otherwise falls back to a single pair of p.before + p.photo.
+    var pairs = (p.pairs && p.pairs.length) ? p.pairs
+              : (p.before ? [{ before: p.before, after: p.photo, ar: p.baAr }] : []);
+    var ba = '';
+    if (pairs.length) {
+      var baTile = function (src, alt, ar) {   // fixed-frame tile, cover-cropped
+        return '<div class="media media--ba" style="aspect-ratio:' + ar + '"><img class="media__img" src="' +
+          esc(src) + '" alt="' + esc(alt) + '" loading="lazy"></div>';
+      };
+      var rows = pairs.map(function (pr) {
+        var beforeTile, afterTile;
+        if (pr.fit === 'natural') {
+          // Show both images in full at their natural shape (no crop). Use when
+          // before/after orientations differ and full scope matters more than even heights.
+          beforeTile = mediaTile('4x3', pr.before, 'var(--neutral-200)', p.name + ' — before', true);
+          afterTile = mediaTile('4x3', pr.after, p.tone, p.name + ' — after', true);
+        } else {
+          // Both tiles share the AFTER's aspect ratio: the after fills it exactly
+          // (uncropped) and the before is cropped (cover) to match — even rows.
+          var ar = pr.ar || '4 / 3';
+          beforeTile = baTile(pr.before, p.name + ' — before', ar);
+          afterTile = baTile(pr.after, p.name + ' — after', ar);
+        }
+        return '<div class="ba-grid" data-stagger>' +
+          '<div class="ba-item"><span class="ba-tag">Before</span>' + beforeTile + '</div>' +
+          '<div class="ba-item"><span class="ba-tag ba-tag--after">After</span>' + afterTile + '</div>' +
+        '</div>';
+      }).join('');
+      ba = '<section class="ba reveal">' +
+        '<div class="ba__head"><span class="overline">The Transformation</span><h2>Before &amp; after</h2></div>' +
+        rows + '</section>';
+    }
+
+    // Gallery of additional photos. An item can be a plain src string, or
+    // { src, label } to show a label chip (e.g. "Design process").
+    var galleryHtml = p.gallery.filter(Boolean).map(function (item) {
+      var src = (typeof item === 'string') ? item : item.src;
+      var label = (typeof item === 'string') ? null : item.label;
+      var chipClass = 'ba-tag' + (label === 'After' ? ' ba-tag--after' : '');
+      var chip = label ? '<span class="' + chipClass + '">' + esc(label) + '</span>' : '';
+      var alt = (label ? label + ' — ' : '') + p.name;
+      return '<div class="media media--photo">' + chip +
+        '<img class="media__img" src="' + esc(src) + '" alt="' + esc(alt) + '" loading="lazy"></div>';
+    }).join('');
 
     root.innerHTML =
       '<div class="detail-head">' +
@@ -225,7 +304,8 @@
           return '<div class="fact"><span class="overline fact__k">' + esc(f[0]) + '</span><span class="fact__v">' + esc(f[1]) + '</span></div>';
         }).join('') + '</div>' +
       '</section>' +
-      '<div class="detail-gallery reveal" data-stagger>' + g0 + g1 + '</div>' +
+      ba +
+      '<div class="detail-gallery reveal" data-stagger>' + galleryHtml + '</div>' +
       '<section class="detail-cta">' +
         '<p class="detail-cta__q">Have a space with this kind of potential?</p>' +
         '<div style="display:flex;justify-content:center"><a class="btn btn--primary btn--md" href="contact.html">Book a consultation</a></div>' +

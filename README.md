@@ -57,7 +57,7 @@ site/
   footer and on the contact page. Change if wrong.
 - **Contact form** currently shows a success state on the client only — it does not send
   email yet. Wire it to a form service (Formspree, Basin, Netlify Forms) or your inbox.
-- **Email** is `cangarlusara@gmail.com` (footers + contact page). **Instagram** is still the
+- **Email** is `sara@studio77design.com` (footers + contact page). **Instagram** is still the
   design placeholder `@studio77design` — update to your real handle when ready.
 - **Photography** uses the five inspiration interiors as project images. Swap in real
   project photos when ready (see "Editing content").

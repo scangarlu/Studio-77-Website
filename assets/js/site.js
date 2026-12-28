@@ -313,21 +313,85 @@
     initReveal();
   }
 
-  /* ---------- Contact form ---------- */
+  /* ---------- Contact form ----------
+     Posts to the address in the form's action attribute (Formspree). The thank-you
+     only appears once the service confirms it accepted the message; on any failure
+     the visitor keeps what they typed and is given the studio's email address. */
   function initContact() {
     var form = document.getElementById('contact-form');
     if (!form) return;
     var card = document.getElementById('form-card');
+    var button = form.querySelector('button[type="submit"]');
+    var buttonText = button.textContent;
+    var formError = document.getElementById('form-error');
+    var messages = {
+      name: 'Please enter your name.',
+      email: 'Please enter an email address we can reply to.',
+      message: 'Please tell us a little about the space.'
+    };
+    var sending = false;
+    form.noValidate = true;   // with JS on, our own messages replace the browser's
+
+    function check(field) {
+      var ok = field.validity.valid && field.value.trim() !== '';
+      var note = document.getElementById(field.id + '-error');
+      note.textContent = ok ? '' : messages[field.name];
+      note.hidden = ok;
+      if (ok) field.removeAttribute('aria-invalid');
+      else field.setAttribute('aria-invalid', 'true');
+      return ok;
+    }
+
+    var required = Array.prototype.slice.call(form.querySelectorAll('[required]'));
+    required.forEach(function (field) {
+      field.addEventListener('input', function () {
+        if (field.getAttribute('aria-invalid')) check(field);
+      });
+    });
+
     form.addEventListener('submit', function (e) {
       e.preventDefault();
+      if (sending) return;
+      formError.hidden = true;
+      var bad = required.filter(function (field) { return !check(field); });
+      if (bad.length) { bad[0].focus(); return; }
+
+      sending = true;
+      button.disabled = true;
+      button.textContent = 'Sending…';
+      var abort = new AbortController();
+      var timer = setTimeout(function () { abort.abort(); }, 15000);
+
+      fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { Accept: 'application/json' },
+        signal: abort.signal
+      }).then(function (res) {
+        if (!res.ok) throw new Error('Form service answered ' + res.status);
+        showSent();
+      }).catch(function () {
+        formError.innerHTML = 'Sorry, your message didn’t go through. Please try again, or email us at ' +
+          '<a href="mailto:sara@studio77design.com">sara@studio77design.com</a>.';
+        formError.hidden = false;
+      }).then(function () {
+        clearTimeout(timer);
+        sending = false;
+        button.disabled = false;
+        button.textContent = buttonText;
+      });
+    });
+
+    function showSent() {
       card.innerHTML =
-        '<div class="form-sent"><h3>Thank you.</h3>' +
+        '<div class="form-sent"><h3 tabindex="-1">Thank you.</h3>' +
         '<p>We’ve received your note and will reply within two business days.</p>' +
         '<div style="display:flex;justify-content:center">' +
         '<button type="button" class="btn btn--secondary btn--md" id="send-another">Send another</button></div></div>';
+      card.querySelector('h3').focus();
       showToast();
       document.getElementById('send-another').addEventListener('click', function () { location.reload(); });
-    });
+    }
   }
 
   function showToast() {

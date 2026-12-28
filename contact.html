@@ -74,14 +74,20 @@
       </div>
 
       <div class="card contact__form reveal" id="form-card">
-        <form class="form" id="contact-form" novalidate>
+        <!-- Inquiries are emailed to the studio through Formspree ("Website inquiries" form). -->
+        <form class="form" id="contact-form" action="https://formspree.io/f/xbgywjrg" method="POST">
+          <input type="hidden" name="_subject" value="New inquiry from studio77design.com">
+          <!-- Spam trap: hidden from people, filled in by bots. -->
+          <div class="form__trap" aria-hidden="true"><label>Leave this empty <input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
           <div class="field">
             <label class="field__label" for="c-name">Name</label>
-            <div class="field__control"><input id="c-name" name="name" type="text" placeholder="Your name" autocomplete="name" required></div>
+            <div class="field__control"><input id="c-name" name="name" type="text" placeholder="Your name" autocomplete="name" required aria-describedby="c-name-error"></div>
+            <p class="field__error" id="c-name-error" hidden></p>
           </div>
           <div class="field">
             <label class="field__label" for="c-email">Email</label>
-            <div class="field__control"><input id="c-email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required></div>
+            <div class="field__control"><input id="c-email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required aria-describedby="c-email-error"></div>
+            <p class="field__error" id="c-email-error" hidden></p>
           </div>
           <div class="field">
             <label class="field__label" for="c-type">Project type</label>
@@ -95,8 +101,10 @@
           </div>
           <div class="field">
             <label class="field__label" for="c-message">Tell us about the space</label>
-            <div class="field__control"><textarea id="c-message" name="message" rows="3" placeholder="Rooms, style, timeline…"></textarea></div>
+            <div class="field__control"><textarea id="c-message" name="message" rows="3" placeholder="Rooms, style, timeline…" required aria-describedby="c-message-error"></textarea></div>
+            <p class="field__error" id="c-message-error" hidden></p>
           </div>
+          <p class="form__error" id="form-error" role="alert" hidden></p>
           <button class="btn btn--primary btn--md btn--block" type="submit">Request consultation</button>
         </form>
       </div>

@@ -18,14 +18,15 @@ body {
 h1, h2, h3, h4 {
   font-family: var(--font-display);
   color: var(--text-strong);
-  font-weight: var(--weight-medium);
+  font-weight: var(--weight-regular);
   margin: 0 0 var(--space-md);
   text-wrap: balance;
 }
 
-h1 { font-size: var(--text-h1);  line-height: var(--lh-h1); }
+h1 { font-size: var(--text-h1);  line-height: var(--lh-h1); letter-spacing: var(--tracking-tight); }
 h2 { font-size: var(--text-h2);  line-height: var(--lh-h2); }
 h3 { font-size: var(--text-h3);  line-height: var(--lh-h3); }
+h3, h4 { font-weight: var(--weight-medium); }
 
 p { margin: 0 0 var(--space-md); text-wrap: pretty; }
 
@@ -50,6 +51,25 @@ hr {
   letter-spacing: var(--tracking-overline);
   text-transform: uppercase;
   color: var(--text-muted);
+}
+
+/* Pull quotes and descriptive lines: italic display serif. */
+.s77-quote {
+  font-family: var(--font-display);
+  font-size: var(--text-quote);
+  line-height: var(--lh-quote);
+  font-weight: var(--weight-regular);
+  font-style: italic;
+  color: var(--text-strong);
+}
+
+/* Navigation, links and small interface labels. */
+.s77-label {
+  font-family: var(--font-body);
+  font-size: var(--text-label);
+  line-height: var(--lh-label);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-label);
 }
 
 ::selection { background: var(--sienna-200); color: var(--espresso); }

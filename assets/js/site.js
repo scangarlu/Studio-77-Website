@@ -311,6 +311,111 @@
         '<div style="display:flex;justify-content:center"><a class="btn btn--primary btn--md" href="contact.html">Book a consultation</a></div>' +
       '</section>';
     initReveal();
+    initLightbox(root);
+  }
+
+  /* ---------- Lightbox ----------
+     Click (or keyboard-activate) any project photo to view it enlarged in a
+     full-screen overlay, then page through the rest with the ‹ › controls or
+     arrow keys. The overlay shows the full source image (so a cover-cropped
+     "before" opens uncropped) and keeps its Before / After / Design label.
+     Closes on backdrop, ×, or Escape. */
+  function initLightbox(scope) {
+    var imgs = scope.querySelectorAll('.media__img');
+    if (!imgs.length) return;
+
+    // Collect every project photo in document order, each with its label (if any).
+    // The label lives in a sibling .ba-tag — inside .ba-item for before/after
+    // rows, or inside .media for gallery tiles.
+    var items = Array.prototype.map.call(imgs, function (img) {
+      var container = img.closest('.ba-item') || img.closest('.media');
+      var chip = container ? container.querySelector('.ba-tag') : null;
+      return { el: img, label: chip ? chip.textContent.trim() : '' };
+    });
+
+    var overlay = document.getElementById('lightbox');
+    if (!overlay) {
+      overlay = document.createElement('div');
+      overlay.id = 'lightbox';
+      overlay.className = 'lightbox';
+      overlay.setAttribute('aria-hidden', 'true');
+      overlay.innerHTML =
+        '<div class="lightbox__backdrop" data-close></div>' +
+        '<button type="button" class="lightbox__close" aria-label="Close enlarged image" data-close>\u00d7</button>' +
+        '<button type="button" class="lightbox__nav lightbox__nav--prev" aria-label="Previous image" data-prev>\u2039</button>' +
+        '<button type="button" class="lightbox__nav lightbox__nav--next" aria-label="Next image" data-next>\u203a</button>' +
+        '<figure class="lightbox__fig" role="dialog" aria-modal="true" aria-label="Enlarged image">' +
+          '<span class="lightbox__tag" hidden></span>' +
+          '<img class="lightbox__img" alt="">' +
+        '</figure>';
+      document.body.appendChild(overlay);
+
+      overlay.addEventListener('click', function (e) {
+        if (e.target.hasAttribute('data-close')) closeLb();
+        else if (e.target.hasAttribute('data-prev')) step(-1);
+        else if (e.target.hasAttribute('data-next')) step(1);
+      });
+      document.addEventListener('keydown', function (e) {
+        if (!overlay.classList.contains('is-open')) return;
+        if (e.key === 'Escape') closeLb();
+        else if (e.key === 'ArrowRight') step(1);
+        else if (e.key === 'ArrowLeft') step(-1);
+      });
+    }
+
+    var lbImg = overlay.querySelector('.lightbox__img');
+    var lbTag = overlay.querySelector('.lightbox__tag');
+    var closeBtn = overlay.querySelector('.lightbox__close');
+    var prevBtn = overlay.querySelector('[data-prev]');
+    var nextBtn = overlay.querySelector('[data-next]');
+    // These change per page render, so rebind the current collection each init.
+    var current = 0;
+    var lastFocus = null;
+    var multi = items.length > 1;
+    prevBtn.hidden = nextBtn.hidden = !multi;
+
+    function show(i) {
+      current = (i + items.length) % items.length;
+      var it = items[current];
+      lbImg.src = it.el.currentSrc || it.el.src;
+      lbImg.alt = it.el.alt || '';
+      if (it.label) {
+        lbTag.textContent = it.label;
+        lbTag.className = 'lightbox__tag' + (it.label === 'After' ? ' ba-tag--after' : '');
+        lbTag.hidden = false;
+      } else {
+        lbTag.hidden = true;
+      }
+    }
+    function step(d) { if (multi) show(current + d); }
+
+    function openLb(i) {
+      show(i);
+      lastFocus = document.activeElement;
+      overlay.classList.add('is-open');
+      overlay.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      closeBtn.focus();
+    }
+    function closeLb() {
+      overlay.classList.remove('is-open');
+      overlay.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+      lbImg.removeAttribute('src');
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+    }
+
+    items.forEach(function (it, i) {
+      var img = it.el;
+      img.classList.add('is-zoomable');
+      img.setAttribute('tabindex', '0');
+      img.setAttribute('role', 'button');
+      img.setAttribute('aria-label', 'Enlarge image' + (img.alt ? ': ' + img.alt : ''));
+      img.addEventListener('click', function () { openLb(i); });
+      img.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLb(i); }
+      });
+    });
   }
 
   /* ---------- Contact form ----------
